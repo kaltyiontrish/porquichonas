@@ -405,12 +405,15 @@
       uploading = true;
       $pick.disabled = true;
       var i = 0;
+      var falhas = 0;
 
       function next() {
         if (i >= files.length) {
           uploading = false;
           $pick.disabled = false;
-          setStatus("Foto publicada!");
+          setStatus(falhas
+            ? "Foto publicada, mas " + falhas + " ficheiro(s) não pôde(ram) ser lido(s)."
+            : "Foto publicada!", !!falhas);
           return loadMore(true);
         }
         var idx = i++;
@@ -418,6 +421,7 @@
         resizeToDataUrl(files[idx]).then(function (dataUrl) {
           return store.add({ caption: null, image: dataUrl });
         }).catch(function (err) {
+          falhas++;
           console.warn("Ignorado:", files[idx] && files[idx].name, err);
         }).then(next);
       }
