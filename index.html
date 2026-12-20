@@ -5,162 +5,240 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Porquichonas</title>
   <meta name="description" content="Porquichonas" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --pink-deep: #d8306b;
+      --pink: #ff82ac;
+      --pink-mid: #ff5f95;
+      --pink-soft: #ffc5d9;
+      --pink-pale: #ffe6ef;
+      --cream: #fff3d1;
+      --cream-bg: #fff7fb;
+      --ink: #5a2a3c;
+      --white: #ffffff;
+      --shadow: 0 10px 24px rgba(216, 48, 107, .18);
+      --shadow-soft: 0 4px 12px rgba(216, 48, 107, .12);
+    }
     *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     html, body { margin: 0; padding: 0; }
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-      color: #f4efe6;
-      background-color: #14110e;
+      font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--ink);
+      background-color: var(--cream-bg);
+      background-image:
+        repeating-linear-gradient(135deg,
+          rgba(255, 197, 217, .35) 0px, rgba(255, 197, 217, .35) 14px,
+          rgba(255, 247, 251, 0) 14px, rgba(255, 247, 251, 0) 34px);
+      background-attachment: fixed;
     }
-    .sr-only {
-      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
-    }
+    h1, h2, .btn { font-family: "Baloo 2", "Nunito", system-ui, sans-serif; }
 
-    /* ---------- Hero: foto de fundo ---------- */
+    /* ---------- Hero ---------- */
     .hero {
       position: relative;
       min-height: 100vh;
       min-height: 100svh;
       background-image: url("assets/fundo.jpg");
-      background-position: center center;
+      background-position: center 32%;
       background-size: cover;
       background-repeat: no-repeat;
       display: flex;
       align-items: flex-end;
       justify-content: center;
+      padding: 20px 16px clamp(70px, 12vh, 118px);
     }
     .hero::after {
       content: "";
       position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(20,17,14,.15) 0%, rgba(20,17,14,0) 35%, rgba(20,17,14,.78) 100%);
+      background:
+        linear-gradient(180deg,
+          rgba(90, 42, 60, .50) 0%,
+          rgba(90, 42, 60, .06) 28%,
+          rgba(216, 48, 107, .12) 55%,
+          rgba(90, 42, 60, .72) 100%);
     }
-    .hero-title {
+    .hero-inner {
       position: relative; z-index: 1;
-      margin: 0 0 clamp(24px, 6vh, 64px);
-      font-size: clamp(1.6rem, 4.5vw, 3rem);
-      font-weight: 700;
-      letter-spacing: .02em;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 16px;
       text-align: center;
-      text-shadow: 0 2px 24px rgba(0,0,0,.6);
+    }
+    .logo {
+      display: block;
+      width: min(74vw, 480px);
+      height: auto;
+      filter: drop-shadow(0 10px 22px rgba(60, 25, 38, .55));
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .hero-tag {
+      font-family: "Baloo 2", sans-serif;
+      font-size: clamp(.95rem, 2.2vw, 1.25rem);
+      font-weight: 700;
+      color: #fff;
+      background: rgba(255, 95, 149, .85);
+      border: 2px solid rgba(255, 255, 255, .75);
+      padding: 8px 20px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      margin: 0;
+    }
+    .hero-arrow {
+      position: absolute; z-index: 1; bottom: 22px; left: 50%;
+      transform: translateX(-50%);
+      color: #fff; font-size: 1.6rem; text-decoration: none;
+      animation: bounce 2s ease-in-out infinite;
+      text-shadow: 0 2px 8px rgba(0,0,0,.35);
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, 8px); }
     }
 
     /* ---------- Galeria ---------- */
     .gallery-section {
-      padding: clamp(28px, 6vw, 64px) clamp(16px, 4vw, 48px) clamp(48px, 8vw, 96px);
-      max-width: 1100px;
+      padding: clamp(30px, 6vw, 72px) clamp(16px, 4vw, 48px) clamp(56px, 8vw, 100px);
+      max-width: 1080px;
       margin: 0 auto;
     }
-    .section-head { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; margin-bottom: 22px; }
-    .section-title { font-size: clamp(1.3rem, 3vw, 1.9rem); margin: 0; }
-    .section-sub { margin: 6px 0 0; color: #c9bfae; font-size: .95rem; }
+    .section-head {
+      display: flex; flex-wrap: wrap; gap: 18px;
+      align-items: center; justify-content: space-between;
+      margin-bottom: 22px;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      margin: 0;
+      color: var(--pink-deep);
+      letter-spacing: .01em;
+      text-shadow: 0 2px 0 #fff, 0 4px 10px rgba(216,48,107,.18);
+    }
+    .section-sub { margin: 6px 0 0; color: #9a6076; font-size: .98rem; font-weight: 600; }
 
     .uploader { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .btn {
       appearance: none; border: 0; cursor: pointer;
-      background: #e0b04a; color: #1b1408;
-      font-weight: 650; font-size: 1rem;
-      padding: 12px 20px; border-radius: 999px;
-      transition: transform .08s ease, filter .15s ease;
+      background: linear-gradient(180deg, #ff8fb4 0%, var(--pink-mid) 100%);
+      color: #fff;
+      font-weight: 800; font-size: 1.05rem; letter-spacing: .02em;
+      padding: 13px 26px; border-radius: 999px;
+      box-shadow: 0 6px 0 #c92a63, var(--shadow);
+      transition: transform .08s ease, box-shadow .12s ease, filter .15s ease;
     }
-    .btn:hover { filter: brightness(1.06); }
-    .btn:active { transform: translateY(1px); }
-    .btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-    .btn[disabled] { opacity: .6; cursor: progress; }
+    .btn:hover { filter: brightness(1.05); }
+    .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #c92a63, var(--shadow-soft); }
+    .btn:focus-visible { outline: 3px solid var(--pink-deep); outline-offset: 3px; }
+    .btn[disabled] { opacity: .65; cursor: progress; }
     .btn.ghost {
-      background: transparent; color: #e0b04a; border: 1px solid #4a3f33;
-      display: block; margin: 26px auto 0;
+      background: #fff; color: var(--pink-deep);
+      border: 2px dashed var(--pink);
+      box-shadow: var(--shadow-soft);
+      display: block; margin: 30px auto 0;
     }
-    .caption-input {
-      background: #1f1a15; color: #f4efe6;
-      border: 1px solid #3a3128; border-radius: 999px;
-      padding: 12px 16px; font-size: 1rem; min-width: 200px;
-    }
-    .caption-input::placeholder { color: #8d8273; }
+    .btn.ghost:active { transform: translateY(2px); }
 
     .dropzone {
-      border: 1.5px dashed #4a3f33;
-      border-radius: 18px;
-      padding: 26px 16px;
+      border: 3px dashed var(--pink-soft);
+      background: #fff;
+      border-radius: 24px;
+      padding: 30px 18px;
       text-align: center;
-      color: #b7ab98;
+      color: #a36a80;
+      font-weight: 700;
       margin-bottom: 26px;
-      transition: border-color .15s ease, background-color .15s ease;
+      box-shadow: var(--shadow-soft);
+      transition: border-color .15s ease, background-color .15s ease, transform .15s ease;
     }
-    .dropzone.dragover { border-color: #e0b04a; background: #1c1712; }
-    .dropzone small { display: block; margin-top: 6px; color: #8d8273; }
+    .dropzone.dragover {
+      border-color: var(--pink-mid);
+      background: var(--pink-pale);
+      transform: scale(1.01);
+    }
+    .dropzone small { display: block; margin-top: 8px; color: #b98a9d; font-weight: 600; }
 
-    .status { min-height: 22px; margin: 0 0 14px; font-size: .9rem; color: #c9bfae; }
-    .status.error { color: #f0a08a; }
+    .status { min-height: 22px; margin: 0 0 14px; font-size: .92rem; font-weight: 700; color: var(--pink-deep); }
+    .status.error { color: #b3244f; }
 
     .gallery {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: 12px;
+      gap: 16px;
     }
-    .empty-note { color: #9a8f7e; font-size: .95rem; text-align: center; padding: 24px 0; }
+    .empty-note {
+      color: #b98a9d; font-size: 1rem; font-weight: 700;
+      text-align: center; padding: 26px 0;
+    }
 
     .card {
       position: relative;
       aspect-ratio: 1 / 1;
-      border-radius: 14px;
+      border-radius: 22px;
       overflow: hidden;
-      background: #1b1612;
-      border: 1px solid #2c241c;
+      background: #fff;
+      border: 4px solid #fff;
+      box-shadow: var(--shadow);
       cursor: zoom-in;
       margin: 0;
+      transition: transform .15s ease, box-shadow .15s ease;
     }
+    .card:hover { transform: translateY(-4px) rotate(-.6deg); box-shadow: 0 16px 30px rgba(216,48,107,.26); }
     .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .card figcaption {
-      position: absolute; left: 0; right: 0; bottom: 0;
-      padding: 8px 10px;
-      font-size: .82rem; line-height: 1.25;
-      color: #fff;
-      background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.72));
-      pointer-events: none;
-    }
 
     /* Lightbox */
     .lightbox {
       position: fixed; inset: 0; z-index: 20;
-      background: rgba(8,6,4,.92);
+      background: rgba(90, 42, 60, .82);
+      backdrop-filter: blur(3px);
       display: none; align-items: center; justify-content: center;
       padding: 24px;
     }
     .lightbox.open { display: flex; }
-    .lightbox img { max-width: 100%; max-height: 88vh; border-radius: 12px; }
+    .lightbox img {
+      max-width: 100%; max-height: 88vh;
+      border-radius: 18px;
+      border: 6px solid #fff;
+      box-shadow: 0 20px 50px rgba(0,0,0,.45);
+    }
     .lightbox .close {
       position: absolute; top: 18px; right: 20px;
-      width: 44px; height: 44px; border-radius: 50%;
-      border: 0; cursor: pointer; font-size: 22px;
-      background: rgba(255,255,255,.12); color: #fff;
+      width: 46px; height: 46px; border-radius: 50%;
+      border: 3px solid #fff; cursor: pointer; font-size: 24px;
+      line-height: 1; background: var(--pink-mid); color: #fff;
+      box-shadow: var(--shadow);
     }
     [hidden] { display: none !important; }
   </style>
 </head>
 <body>
   <header class="hero">
-    <h1 class="hero-title">Porquichonas</h1>
+    <div class="hero-inner">
+      <img class="logo" src="assets/logo.png" alt="Porquichonas" />
+    </div>
+    <a class="hero-arrow" href="#prendas" aria-label="Ver prendas">▾</a>
   </header>
 
   <main>
-    <section class="gallery-section" aria-labelledby="gifts-title">
+    <section class="gallery-section" id="prendas" aria-labelledby="gifts-title">
       <div class="section-head">
         <div>
           <h2 class="section-title" id="gifts-title">Prendas de Natal</h2>
           <p class="section-sub">Envia a foto da tua prenda — aparece na galeria abaixo.</p>
         </div>
         <div class="uploader">
-          <input class="caption-input" id="caption" type="text" maxlength="60"
-                 placeholder="Nome / descrição (opcional)" aria-label="Nome ou descrição da prenda" />
-          <button class="btn" id="pick" type="button">Enviar prenda</button>
+          <button class="btn" id="pick" type="button">Enviar foto</button>
           <input id="file" type="file" accept="image/*" multiple hidden />
         </div>
       </div>
 
       <div class="dropzone" id="dropzone">
-        Arrasta uma imagem para aqui, ou usa o botão «Enviar prenda».
+        Arrasta uma foto para aqui, ou usa o botão «Enviar foto».
         <small>JPG, PNG, HEIC, WEBP · várias de uma vez</small>
       </div>
 
@@ -198,7 +276,7 @@
         "Content-Type": "application/json"
       },
       list: function (offset) {
-        var q = "?select=id,caption,image,created_at&order=created_at.desc&limit=" +
+        var q = "?select=id,image,created_at&order=created_at.desc&limit=" +
                 PAGE_SIZE + "&offset=" + (offset || 0);
         return fetch(ENDPOINT + q, { headers: store.headers }).then(function (r) {
           if (!r.ok) { throw new Error("HTTP " + r.status); }
@@ -227,7 +305,6 @@
     var $file = document.getElementById("file");
     var $pick = document.getElementById("pick");
     var $dropzone = document.getElementById("dropzone");
-    var $caption = document.getElementById("caption");
     var $empty = document.getElementById("empty-note");
     var $status = document.getElementById("status");
     var $more = document.getElementById("more");
@@ -277,19 +354,12 @@
 
       var img = document.createElement("img");
       img.src = item.image;
-      img.alt = item.caption || "Prenda de Natal";
+      img.alt = "Prenda de Natal";
       img.loading = "lazy";
       card.appendChild(img);
 
-      if (item.caption) {
-        var cap = document.createElement("figcaption");
-        cap.textContent = item.caption;
-        card.appendChild(cap);
-      }
-
       function open() {
         $lightboxImg.src = item.image;
-        $lightboxImg.alt = item.caption || "Prenda de Natal";
         $lightbox.classList.add("open");
       }
       card.addEventListener("click", open);
@@ -303,8 +373,7 @@
       if (reset) { $gallery.textContent = ""; offset = 0; }
       items.forEach(function (it) { $gallery.appendChild(renderCard(it)); });
       offset += items.length;
-      var total = $gallery.children.length;
-      $empty.hidden = total > 0;
+      $empty.hidden = $gallery.children.length > 0;
       $more.hidden = items.length < PAGE_SIZE;
     }
 
@@ -331,22 +400,19 @@
       });
       if (!files.length) { return; }
 
-      var caption = ($caption.value || "").trim();
       $pick.disabled = true;
       var i = 0;
 
       function next() {
         if (i >= files.length) {
           $pick.disabled = false;
-          $caption.value = "";
-          setStatus("Prenda publicada.");
+          setStatus("Foto publicada!");
           return loadMore(true);
         }
         var idx = i++;
         setStatus("A enviar " + (idx + 1) + " de " + files.length + "…");
         resizeToDataUrl(files[idx]).then(function (dataUrl) {
-          var cap = files.length > 1 && caption ? caption + " " + (idx + 1) : caption;
-          return store.add({ caption: cap || null, image: dataUrl });
+          return store.add({ caption: null, image: dataUrl });
         }).catch(function (err) {
           console.warn("Ignorado:", files[idx] && files[idx].name, err);
         }).then(next);
