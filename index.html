@@ -315,6 +315,7 @@
     var MAX_SIDE = 1280;
     var offset = 0;
     var loading = false;
+    var uploading = false;
 
     function setStatus(msg, isError) {
       $status.textContent = msg || "";
@@ -395,16 +396,19 @@
     }
 
     function handleFiles(fileList) {
+      if (uploading) { return; }
       var files = Array.prototype.slice.call(fileList).filter(function (f) {
         return /^image\//i.test(f.type) || /\.(heic|heif)$/i.test(f.name);
       });
       if (!files.length) { return; }
 
+      uploading = true;
       $pick.disabled = true;
       var i = 0;
 
       function next() {
         if (i >= files.length) {
+          uploading = false;
           $pick.disabled = false;
           setStatus("Foto publicada!");
           return loadMore(true);
@@ -431,6 +435,9 @@
       $dropzone.addEventListener(t, function (ev) { ev.preventDefault(); $dropzone.classList.remove("dragover"); });
     });
     $dropzone.addEventListener("drop", function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      $dropzone.classList.remove("dragover");
       if (ev.dataTransfer && ev.dataTransfer.files) { handleFiles(ev.dataTransfer.files); }
     });
     document.addEventListener("dragover", function (ev) { ev.preventDefault(); });
