@@ -34,7 +34,7 @@
     .hero::after {
       content: "";
       position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(20,17,14,.15) 0%, rgba(20,17,14,0) 35%, rgba(20,17,14,.75) 100%);
+      background: linear-gradient(180deg, rgba(20,17,14,.15) 0%, rgba(20,17,14,0) 35%, rgba(20,17,14,.78) 100%);
     }
     .hero-title {
       position: relative; z-index: 1;
@@ -56,9 +56,7 @@
     .section-title { font-size: clamp(1.3rem, 3vw, 1.9rem); margin: 0; }
     .section-sub { margin: 6px 0 0; color: #c9bfae; font-size: .95rem; }
 
-    .uploader {
-      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
-    }
+    .uploader { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .btn {
       appearance: none; border: 0; cursor: pointer;
       background: #e0b04a; color: #1b1408;
@@ -69,6 +67,11 @@
     .btn:hover { filter: brightness(1.06); }
     .btn:active { transform: translateY(1px); }
     .btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+    .btn[disabled] { opacity: .6; cursor: progress; }
+    .btn.ghost {
+      background: transparent; color: #e0b04a; border: 1px solid #4a3f33;
+      display: block; margin: 26px auto 0;
+    }
     .caption-input {
       background: #1f1a15; color: #f4efe6;
       border: 1px solid #3a3128; border-radius: 999px;
@@ -88,13 +91,15 @@
     .dropzone.dragover { border-color: #e0b04a; background: #1c1712; }
     .dropzone small { display: block; margin-top: 6px; color: #8d8273; }
 
+    .status { min-height: 22px; margin: 0 0 14px; font-size: .9rem; color: #c9bfae; }
+    .status.error { color: #f0a08a; }
+
     .gallery {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
       gap: 12px;
     }
-    .gallery:empty + .empty-note { display: block; }
-    .empty-note { display: none; color: #9a8f7e; font-size: .95rem; text-align: center; padding: 24px 0; }
+    .empty-note { color: #9a8f7e; font-size: .95rem; text-align: center; padding: 24px 0; }
 
     .card {
       position: relative;
@@ -104,6 +109,7 @@
       background: #1b1612;
       border: 1px solid #2c241c;
       cursor: zoom-in;
+      margin: 0;
     }
     .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .card figcaption {
@@ -114,15 +120,6 @@
       background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.72));
       pointer-events: none;
     }
-    .card .remove {
-      position: absolute; top: 6px; right: 6px;
-      width: 28px; height: 28px; border-radius: 50%;
-      border: 0; cursor: pointer;
-      background: rgba(0,0,0,.55); color: #fff;
-      font-size: 15px; line-height: 1;
-      display: none; align-items: center; justify-content: center;
-    }
-    .card:hover .remove, .card:focus-within .remove { display: flex; }
 
     /* Lightbox */
     .lightbox {
@@ -138,9 +135,6 @@
       width: 44px; height: 44px; border-radius: 50%;
       border: 0; cursor: pointer; font-size: 22px;
       background: rgba(255,255,255,.12); color: #fff;
-    }
-    .local-note {
-      margin: 22px 0 0; font-size: .82rem; color: #8d8273;
     }
     [hidden] { display: none !important; }
   </style>
@@ -170,9 +164,11 @@
         <small>JPG, PNG, HEIC, WEBP · várias de uma vez</small>
       </div>
 
-      <div class="gallery" id="gallery" aria-live="polite"></div>
+      <p class="status" id="status" aria-live="polite"></p>
+
+      <div class="gallery" id="gallery"></div>
       <p class="empty-note" id="empty-note">Ainda não há prendas na galeria.</p>
-      <p class="local-note" id="mode-note" hidden></p>
+      <button class="btn ghost" id="more" type="button" hidden>Carregar mais</button>
     </section>
   </main>
 
@@ -186,61 +182,43 @@
     "use strict";
 
     // ---------------------------------------------------------------
-    // Armazenamento: IndexedDB local (por dispositivo).
-    // O filtro *Store permite trocar o backend sem tocar no resto.
+    // Armazenamento partilhado: Supabase (Postgres + REST).
+    // A chave abaixo é a "publishable key": é pública por desenho e as
+    // permissões são controladas por Row Level Security (só ler e inserir).
     // ---------------------------------------------------------------
-    var DB_NAME = "porquichonas";
-    var STORE = "gifts";
+    var SB_URL = "https://dvbdxnmmtbwppmsdzbei.supabase.co";
+    var SB_KEY = "sb_publishable_puU1hPiWTKH6RlQOySAwhw_95_-EIOF";
+    var ENDPOINT = SB_URL + "/rest/v1/prendas";
+    var PAGE_SIZE = 24;
 
-    var localStore = {
-      open: function () {
-        return new Promise(function (resolve, reject) {
-          var r = indexedDB.open(DB_NAME, 1);
-          r.onupgradeneeded = function () {
-            var db = r.result;
-            if (!db.objectStoreNames.contains(STORE)) {
-              db.createObjectStore(STORE, { keyPath: "id", autoIncrement: true });
-            }
-          };
-          r.onsuccess = function () { resolve(r.result); };
-          r.onerror = function () { reject(r.error); };
-        });
+    var store = {
+      headers: {
+        apikey: SB_KEY,
+        Authorization: "Bearer " + SB_KEY,
+        "Content-Type": "application/json"
       },
-      all: function () {
-        return localStore.open().then(function (db) {
-          return new Promise(function (resolve, reject) {
-            var tx = db.transaction(STORE, "readonly");
-            var req = tx.objectStore(STORE).getAll();
-            req.onsuccess = function () {
-              resolve(req.result.sort(function (a, b) { return b.createdAt - a.createdAt; }));
-            };
-            req.onerror = function () { reject(req.error); };
-          });
+      list: function (offset) {
+        var q = "?select=id,caption,image,created_at&order=created_at.desc&limit=" +
+                PAGE_SIZE + "&offset=" + (offset || 0);
+        return fetch(ENDPOINT + q, { headers: store.headers }).then(function (r) {
+          if (!r.ok) { throw new Error("HTTP " + r.status); }
+          return r.json();
         });
       },
       add: function (item) {
-        return localStore.open().then(function (db) {
-          return new Promise(function (resolve, reject) {
-            var tx = db.transaction(STORE, "readwrite");
-            var req = tx.objectStore(STORE).add(item);
-            req.onsuccess = function () { resolve(req.result); };
-            req.onerror = function () { reject(req.error); };
-          });
-        });
-      },
-      remove: function (id) {
-        return localStore.open().then(function (db) {
-          return new Promise(function (resolve, reject) {
-            var tx = db.transaction(STORE, "readwrite");
-            var req = tx.objectStore(STORE).delete(id);
-            req.onsuccess = function () { resolve(); };
-            req.onerror = function () { reject(req.error); };
-          });
+        var headers = Object.assign({ Prefer: "return=representation" }, store.headers);
+        return fetch(ENDPOINT, {
+          method: "POST",
+          headers: headers,
+          body: JSON.stringify(item)
+        }).then(function (r) {
+          if (!r.ok) {
+            return r.text().then(function (t) { throw new Error("HTTP " + r.status + " " + t.slice(0, 120)); });
+          }
+          return r.json();
         });
       }
     };
-
-    var store = localStore;
 
     // ---------------------------------------------------------------
     // Interface
@@ -251,15 +229,22 @@
     var $dropzone = document.getElementById("dropzone");
     var $caption = document.getElementById("caption");
     var $empty = document.getElementById("empty-note");
-    var $modeNote = document.getElementById("mode-note");
+    var $status = document.getElementById("status");
+    var $more = document.getElementById("more");
     var $lightbox = document.getElementById("lightbox");
     var $lightboxImg = document.getElementById("lightbox-img");
     var $lightboxClose = document.getElementById("lightbox-close");
 
-    var MAX_SIDE = 1600;
+    var MAX_SIDE = 1280;
+    var offset = 0;
+    var loading = false;
 
-    function resizeImage(file) {
-      // Redimensiona e converte para JPEG para ocupar pouco espaço.
+    function setStatus(msg, isError) {
+      $status.textContent = msg || "";
+      $status.className = "status" + (isError ? " error" : "");
+    }
+
+    function resizeToDataUrl(file) {
       return new Promise(function (resolve, reject) {
         var url = URL.createObjectURL(file);
         var img = new Image();
@@ -273,75 +258,70 @@
           canvas.getContext("2d").drawImage(img, 0, 0, cw, ch);
           URL.revokeObjectURL(url);
           canvas.toBlob(function (blob) {
-            if (blob) { resolve(blob); } else { reject(new Error("Falha a converter a imagem")); }
-          }, "image/jpeg", 0.85);
+            if (!blob) { reject(new Error("Falha a converter a imagem")); return; }
+            var reader = new FileReader();
+            reader.onload = function () { resolve(reader.result); };
+            reader.onerror = function () { reject(reader.error); };
+            reader.readAsDataURL(blob);
+          }, "image/jpeg", 0.8);
         };
         img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("Ficheiro não é uma imagem")); };
         img.src = url;
       });
     }
 
-    var urls = [];
-    function releaseUrls() {
-      urls.forEach(function (u) { URL.revokeObjectURL(u); });
-      urls = [];
-    }
+    function renderCard(item) {
+      var card = document.createElement("figure");
+      card.className = "card";
+      card.tabIndex = 0;
 
-    function render(items) {
-      releaseUrls();
-      $gallery.textContent = "";
-      $empty.hidden = items.length > 0;
+      var img = document.createElement("img");
+      img.src = item.image;
+      img.alt = item.caption || "Prenda de Natal";
+      img.loading = "lazy";
+      card.appendChild(img);
 
-      items.forEach(function (item) {
-        var url = URL.createObjectURL(item.blob);
-        urls.push(url);
+      if (item.caption) {
+        var cap = document.createElement("figcaption");
+        cap.textContent = item.caption;
+        card.appendChild(cap);
+      }
 
-        var card = document.createElement("figure");
-        card.className = "card";
-        card.tabIndex = 0;
-
-        var img = document.createElement("img");
-        img.src = url;
-        img.alt = item.caption || "Prenda de Natal";
-        img.loading = "lazy";
-        card.appendChild(img);
-
-        if (item.caption) {
-          var cap = document.createElement("figcaption");
-          cap.textContent = item.caption;
-          card.appendChild(cap);
-        }
-
-        var del = document.createElement("button");
-        del.type = "button";
-        del.className = "remove";
-        del.setAttribute("aria-label", "Remover " + (item.caption || "prenda"));
-        del.textContent = "×";
-        del.addEventListener("click", function (ev) {
-          ev.stopPropagation();
-          store.remove(item.id).then(refresh);
-        });
-        card.appendChild(del);
-
-        function open() {
-          $lightboxImg.src = url;
-          $lightboxImg.alt = item.caption || "Prenda de Natal";
-          $lightbox.classList.add("open");
-        }
-        card.addEventListener("click", open);
-        card.addEventListener("keydown", function (ev) {
-          if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); open(); }
-        });
-
-        $gallery.appendChild(card);
+      function open() {
+        $lightboxImg.src = item.image;
+        $lightboxImg.alt = item.caption || "Prenda de Natal";
+        $lightbox.classList.add("open");
+      }
+      card.addEventListener("click", open);
+      card.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); open(); }
       });
+      return card;
     }
 
-    function refresh() {
-      return store.all().then(render).catch(function (err) {
+    function appendItems(items, reset) {
+      if (reset) { $gallery.textContent = ""; offset = 0; }
+      items.forEach(function (it) { $gallery.appendChild(renderCard(it)); });
+      offset += items.length;
+      var total = $gallery.children.length;
+      $empty.hidden = total > 0;
+      $more.hidden = items.length < PAGE_SIZE;
+    }
+
+    function loadMore(reset) {
+      if (loading) { return Promise.resolve(); }
+      loading = true;
+      $more.disabled = true;
+      if (reset) { setStatus("A carregar…"); }
+      return store.list(reset ? 0 : offset).then(function (items) {
+        appendItems(items, reset);
+        setStatus("");
+      }).catch(function (err) {
         console.error(err);
-        $modeNote.hidden = false;
-        $modeNote.textContent = "Não foi possível ler a galeria neste navegador.";
+        setStatus("Não foi possível carregar a galeria. Tenta recarregar a página.", true);
+      }).then(function () {
+        loading = false;
+        $more.disabled = false;
       });
     }
 
@@ -352,43 +332,41 @@
       if (!files.length) { return; }
 
       var caption = ($caption.value || "").trim();
-      var chain = Promise.resolve();
-      files.forEach(function (f, i) {
-        chain = chain.then(function () {
-          return resizeImage(f).then(function (blob) {
-            return store.add({
-              blob: blob,
-              caption: files.length > 1 && caption ? caption + " " + (i + 1) : caption,
-              createdAt: Date.now()
-            });
-          });
-        }).catch(function (err) { console.warn("Ignorado:", f.name, err); });
-      });
-      chain.then(function () { $caption.value = ""; return refresh(); });
+      $pick.disabled = true;
+      var i = 0;
+
+      function next() {
+        if (i >= files.length) {
+          $pick.disabled = false;
+          $caption.value = "";
+          setStatus("Prenda publicada.");
+          return loadMore(true);
+        }
+        var idx = i++;
+        setStatus("A enviar " + (idx + 1) + " de " + files.length + "…");
+        resizeToDataUrl(files[idx]).then(function (dataUrl) {
+          var cap = files.length > 1 && caption ? caption + " " + (idx + 1) : caption;
+          return store.add({ caption: cap || null, image: dataUrl });
+        }).catch(function (err) {
+          console.warn("Ignorado:", files[idx] && files[idx].name, err);
+        }).then(next);
+      }
+      next();
     }
 
     $pick.addEventListener("click", function () { $file.click(); });
-    $file.addEventListener("change", function () {
-      handleFiles($file.files);
-      $file.value = "";
-    });
+    $file.addEventListener("change", function () { handleFiles($file.files); $file.value = ""; });
+    $more.addEventListener("click", function () { loadMore(false); });
 
     ["dragenter", "dragover"].forEach(function (t) {
-      $dropzone.addEventListener(t, function (ev) {
-        ev.preventDefault();
-        $dropzone.classList.add("dragover");
-      });
+      $dropzone.addEventListener(t, function (ev) { ev.preventDefault(); $dropzone.classList.add("dragover"); });
     });
     ["dragleave", "drop"].forEach(function (t) {
-      $dropzone.addEventListener(t, function (ev) {
-        ev.preventDefault();
-        $dropzone.classList.remove("dragover");
-      });
+      $dropzone.addEventListener(t, function (ev) { ev.preventDefault(); $dropzone.classList.remove("dragover"); });
     });
     $dropzone.addEventListener("drop", function (ev) {
       if (ev.dataTransfer && ev.dataTransfer.files) { handleFiles(ev.dataTransfer.files); }
     });
-    // Aceitar ficheiros largados em qualquer parte da janela.
     document.addEventListener("dragover", function (ev) { ev.preventDefault(); });
     document.addEventListener("drop", function (ev) {
       ev.preventDefault();
@@ -405,11 +383,7 @@
       if (ev.key === "Escape") { $lightbox.classList.remove("open"); }
     });
 
-    // Modo local: aviso discreto
-    $modeNote.hidden = false;
-    $modeNote.textContent = "Modo de teste: as prendas ficam guardadas apenas neste navegador.";
-
-    refresh();
+    loadMore(true);
   })();
   </script>
 </body>
