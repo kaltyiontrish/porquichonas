@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Porquichonas — O Café</title>
+  <link rel="stylesheet" href="css/estilo.css" />
+  <link rel="stylesheet" href="css/mesa.css" />
+</head>
+<body>
+  <div id="jogo">
+    <!-- O palco e as camadas são criados pelo JS (js/cena.js) -->
+
+    <!-- ===== painel da mesa de Sueca (montado por js/mesa.js) ===== -->
+    <div id="mesa-painel" class="painel" aria-hidden="true"></div>
+
+    <!-- ===== fim de turno ===== -->
+    <div id="fim" class="painel painel-fim" aria-hidden="true">
+      <div class="fim-caixa">
+        <img class="fim-logo" src="assets/logo.png" alt="Porquichonas" />
+        <h2>Fim do turno</h2>
+        <p class="fim-pontos" id="fim-pontos">0 pontos</p>
+        <p class="fim-detalhe" id="fim-detalhe"></p>
+        <button id="fim-recomecar" type="button">Jogar outra vez</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* Apanha erros de arranque e mostra-os (útil durante o desenvolvimento) */
+    window.__erros = [];
+    function mostrarErro(msg) {
+      window.__erros.push(msg);
+      let caixa = document.getElementById("caixa-erro");
+      if (!caixa) {
+        caixa = document.createElement("pre");
+        caixa.id = "caixa-erro";
+        caixa.style.cssText = "position:fixed;left:8px;right:8px;bottom:8px;z-index:999;max-height:45vh;overflow:auto;background:#3a0d0d;color:#ffd9d9;font:12px/1.35 monospace;padding:10px;border-radius:10px;white-space:pre-wrap";
+        document.body.appendChild(caixa);
+      }
+      caixa.textContent += msg + "\n";
+    }
+    window.addEventListener("error", (e) => mostrarErro("ERRO: " + e.message + " @ " + (e.filename || "") + ":" + (e.lineno || "")));
+    window.addEventListener("unhandledrejection", (e) => mostrarErro("PROMESSA: " + (e.reason && e.reason.message ? e.reason.message : e.reason)));
+  </script>
+
+  <script type="module" src="js/jogo.js"></script>
+</body>
+</html>

@@ -1,0 +1,929 @@
+/* ==========================================================================
+   mesa.css — Painel da mesa de Sueca (vista ampliada)
+   --------------------------------------------------------------------------
+   Acompanha js/mesa.js. Sem frameworks, sem imagens externas.
+   A única imagem é a arte local assets/mesa.jpg (fundo do painel).
+
+   Tema: usa --vermelho / --dourado / --creme se o jogo já os definir;
+   caso contrário cai nos valores por omissão do cartoon (fallback).
+   ========================================================================== */
+
+.mesa {
+  /* paleta do jogo (fallback quando as variáveis globais não existem) */
+  --mesa-vermelho: var(--vermelho, #c1272d);
+  --mesa-vermelho-escuro: var(--vermelho-escuro, #7e1418);
+  --mesa-dourado: var(--dourado, #e6c15a);
+  --mesa-creme: var(--creme, #fffaf0);
+
+  /* tinta de contorno cartoon + vermelho do baralho */
+  --mesa-tinta: #221b14;
+  --mesa-carta-vermelha: #b3282d;
+  --mesa-sombra: rgba(34, 27, 20, 0.45);
+
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1400 / 1050;
+  overflow: hidden;
+  border: 4px solid var(--mesa-tinta);
+  border-radius: 20px;
+  background: #f3de9d url("../assets/mesa.jpg") center / cover no-repeat;
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    inset 0 0 60px rgba(34, 27, 20, 0.28),
+    inset 0 0 0 3px rgba(255, 250, 240, 0.18);
+  color: var(--mesa-creme);
+  font-family: "Trebuchet MS", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.1;
+  container-type: inline-size;
+  container-name: mesa;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mesa *,
+.mesa *::before,
+.mesa *::after {
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   1. Cartas (face e verso) — desenhadas só com CSS
+   -------------------------------------------------------------------------- */
+
+.carta {
+  --l: 56px;
+  position: relative;
+  display: block;
+  width: var(--l);
+  height: calc(var(--l) * 82 / 56);
+  border: 2px solid var(--mesa-tinta);
+  border-radius: 7px;
+  background: linear-gradient(168deg, #fffdf7 0%, #fff7e4 58%, #f5e6c6 100%);
+  box-shadow:
+    0 3px 0 var(--mesa-sombra),
+    0 7px 12px rgba(0, 0, 0, 0.28),
+    inset 0 0 0 2px rgba(230, 193, 90, 0.55);
+  color: var(--mesa-tinta);
+  overflow: hidden;
+  font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  line-height: 1;
+}
+
+.carta[data-cor="vermelho"] {
+  color: var(--mesa-carta-vermelha);
+}
+
+.carta__canto {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.05em;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.carta__canto--sup {
+  top: 3px;
+  left: 4px;
+}
+
+.carta__canto--inf {
+  right: 4px;
+  bottom: 3px;
+  transform: rotate(180deg);
+}
+
+.carta__canto b {
+  font-size: calc(var(--l) * 0.26);
+  font-weight: 800;
+}
+
+.carta__canto i {
+  font-style: normal;
+  font-size: calc(var(--l) * 0.19);
+  opacity: 0.9;
+}
+
+.carta__centro {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: calc(var(--l) * 0.5);
+  font-weight: 800;
+  opacity: 0.92;
+}
+
+.carta--verso {
+  --l: 56px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(230, 193, 90, 0.3) 0 26%, rgba(230, 193, 90, 0) 27%),
+    repeating-linear-gradient(45deg, #8e1b21 0 6px, var(--mesa-vermelho) 6px 12px),
+    repeating-linear-gradient(-45deg, rgba(255, 250, 240, 0.07) 0 2px, transparent 2px 8px),
+    var(--mesa-vermelho);
+  border-color: var(--mesa-dourado);
+  box-shadow:
+    inset 0 0 0 2px #5e0f13,
+    inset 0 0 0 4px rgba(230, 193, 90, 0.65),
+    0 3px 0 var(--mesa-sombra),
+    0 7px 12px rgba(0, 0, 0, 0.3);
+}
+
+.carta--verso::after {
+  content: "";
+  position: absolute;
+  inset: 18%;
+  border: 2px dashed rgba(230, 193, 90, 0.8);
+  border-radius: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   2. Placar das equipas (cantos superiores)
+   -------------------------------------------------------------------------- */
+
+.equipa {
+  position: absolute;
+  top: 1.4%;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  padding: 0.3em 0.65em 0.3em 0.4em;
+  border: 3px solid var(--mesa-tinta);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(193, 39, 45, 0.97), rgba(126, 20, 24, 0.97));
+  box-shadow:
+    0 4px 0 var(--mesa-sombra),
+    0 10px 18px rgba(0, 0, 0, 0.25);
+  font-size: 10px;
+  font-size: clamp(9px, 1.05cqw, 15px);
+}
+
+.equipa[hidden] {
+  display: none;
+}
+
+.equipa[data-equipa="0"] {
+  left: 1.6%;
+}
+
+.equipa[data-equipa="1"] {
+  right: 1.6%;
+}
+
+.equipa--lider {
+  border-color: var(--mesa-dourado);
+  box-shadow:
+    0 4px 0 var(--mesa-sombra),
+    0 0 0 2px rgba(230, 193, 90, 0.25),
+    0 0 18px rgba(230, 193, 90, 0.45);
+}
+
+.equipa__marca {
+  width: 1.7em;
+  height: 1.7em;
+  flex: 0 0 auto;
+  border: 2px solid var(--mesa-tinta);
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fff8e6, var(--mesa-dourado) 70%);
+  box-shadow: inset 0 0 0 2px rgba(34, 27, 20, 0.15);
+}
+
+.equipa[data-equipa="1"] .equipa__marca {
+  background: radial-gradient(circle at 34% 30%, #ffd9d4, var(--mesa-carta-vermelha) 72%);
+}
+
+.equipa__texto {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45em;
+  min-width: 0;
+}
+
+.equipa__nome {
+  max-width: 8em;
+  overflow: hidden;
+  font-size: 0.9em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0.92;
+}
+
+.equipa__pontos {
+  font-size: 1.55em;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--mesa-dourado);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   3. Trunfo (centro da mesa): naipe + carta virada
+   -------------------------------------------------------------------------- */
+
+.trunfo {
+  position: absolute;
+  left: 51%;
+  top: 45.5%;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45em;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.trunfo__pilha {
+  position: relative;
+  display: block;
+  margin-bottom: 0.25em;
+}
+
+.trunfo__verso {
+  --l: 60px;
+  --l: clamp(48px, 6cqw, 80px);
+  transform: rotate(-6deg);
+  box-shadow:
+    inset 0 0 0 2px #5e0f13,
+    inset 0 0 0 4px rgba(230, 193, 90, 0.65),
+    0 6px 0 rgba(34, 27, 20, 0.35),
+    0 12px 20px rgba(0, 0, 0, 0.35);
+}
+
+.trunfo__naipe {
+  position: absolute;
+  right: -0.9em;
+  top: -0.75em;
+  display: grid;
+  place-items: center;
+  width: 1.95em;
+  height: 1.95em;
+  border: 3px solid var(--mesa-tinta);
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #ffffff, var(--mesa-creme) 72%);
+  box-shadow:
+    0 3px 0 var(--mesa-sombra),
+    0 6px 12px rgba(0, 0, 0, 0.3),
+    inset 0 0 0 2px rgba(230, 193, 90, 0.75);
+  color: var(--mesa-tinta);
+  font-size: 22px;
+  font-size: clamp(18px, 2.2cqw, 30px);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.trunfo__naipe[data-cor="vermelho"] {
+  color: var(--mesa-carta-vermelha);
+}
+
+.trunfo__legenda {
+  padding: 0.22em 0.7em;
+  border: 2px solid rgba(255, 250, 240, 0.28);
+  border-radius: 999px;
+  background: rgba(34, 27, 20, 0.82);
+  color: var(--mesa-creme);
+  font-size: 9px;
+  font-size: clamp(8px, 1cqw, 14px);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.trunfo--vazio .trunfo__legenda {
+  opacity: 0.75;
+}
+
+.trunfo--vazio .trunfo__naipe {
+  color: rgba(34, 27, 20, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   4. Lugares: placa com nome + equipa sobre cada cadeira
+   -------------------------------------------------------------------------- */
+
+.lugar {
+  position: absolute;
+  z-index: 5;
+  width: 0;
+  height: 0;
+}
+
+.lugar__placa {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  width: max-content;
+  max-width: 15.5em;
+  padding: 0.28em 0.65em 0.28em 0.3em;
+  border: 3px solid var(--mesa-tinta);
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--mesa-vermelho), var(--mesa-vermelho-escuro));
+  box-shadow:
+    0 4px 0 var(--mesa-sombra),
+    0 10px 16px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 250, 240, 0.28);
+  color: var(--mesa-creme);
+  font-size: 10px;
+  font-size: clamp(9px, 1.05cqw, 15px);
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lugar__avatar {
+  display: grid;
+  place-items: center;
+  width: 2.3em;
+  height: 2.3em;
+  flex: 0 0 auto;
+  border: 2px solid var(--mesa-dourado);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #fffdf6, #f0dcae 78%);
+  color: var(--mesa-vermelho-escuro);
+  font-size: 0.95em;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  box-shadow: inset 0 0 0 2px rgba(34, 27, 20, 0.12);
+}
+
+.lugar__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+  min-width: 0;
+}
+
+.lugar__nome {
+  max-width: 8.2em;
+  overflow: hidden;
+  font-size: 1.02em;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+  white-space: nowrap;
+}
+
+.lugar__equipa {
+  align-self: flex-start;
+  padding: 0.1em 0.55em;
+  border-radius: 999px;
+  background: var(--mesa-dourado);
+  color: var(--mesa-tinta);
+  font-size: 0.74em;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.lugar__equipa--vazia {
+  background: rgba(255, 250, 240, 0.25);
+  color: rgba(255, 250, 240, 0.85);
+}
+
+.lugar__eu {
+  padding: 0.1em 0.45em;
+  border: 2px solid rgba(255, 250, 240, 0.45);
+  border-radius: 999px;
+  font-size: 0.62em;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.lugar__estado {
+  padding: 0.1em 0.5em;
+  border-radius: 999px;
+  background: var(--mesa-vermelho);
+  color: var(--mesa-creme);
+  font-size: 0.62em;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.lugar__estado[hidden] {
+  display: none;
+}
+
+.lugar--vazio .lugar__placa {
+  background: linear-gradient(180deg, rgba(60, 74, 66, 0.92), rgba(38, 49, 43, 0.92));
+  border-style: dashed;
+  opacity: 0.85;
+}
+
+.lugar--vazio .lugar__avatar {
+  color: rgba(34, 27, 20, 0.5);
+}
+
+.lugar--fora .lugar__placa {
+  filter: saturate(0.4) brightness(0.9);
+  opacity: 0.85;
+}
+
+/* anel a brilhar em quem está a jogar */
+.lugar__placa::before {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border: 4px solid var(--mesa-dourado);
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.9);
+  box-shadow:
+    0 0 14px rgba(230, 193, 90, 0.9),
+    inset 0 0 12px rgba(230, 193, 90, 0.55);
+}
+
+.lugar--turno .lugar__placa {
+  border-color: var(--mesa-dourado);
+  transform: translate(-50%, -50%) scale(1.06);
+  box-shadow:
+    0 4px 0 var(--mesa-sombra),
+    0 0 30px 10px rgba(230, 193, 90, 0.6),
+    0 12px 20px rgba(0, 0, 0, 0.3);
+  animation: mesa-brilho 1.7s ease-in-out infinite;
+}
+
+.lugar--turno .lugar__placa::before {
+  opacity: 1;
+  animation: mesa-anel 1.7s ease-in-out infinite;
+}
+
+@keyframes mesa-brilho {
+  0%, 100% { box-shadow: 0 4px 0 var(--mesa-sombra), 0 0 16px 3px rgba(230, 193, 90, 0.4), 0 12px 20px rgba(0, 0, 0, 0.3); }
+  50%      { box-shadow: 0 4px 0 var(--mesa-sombra), 0 0 30px 10px rgba(230, 193, 90, 0.75), 0 12px 20px rgba(0, 0, 0, 0.3); }
+}
+
+@keyframes mesa-anel {
+  0%   { opacity: 0.25; transform: scale(0.94); }
+  50%  { opacity: 0.95; transform: scale(1.06); }
+  100% { opacity: 0.25; transform: scale(0.94); }
+}
+
+/* --------------------------------------------------------------------------
+   5. Cartas jogadas sobre a mesa
+   -------------------------------------------------------------------------- */
+
+.cartaMesa {
+  position: absolute;
+  z-index: 3;
+  transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
+  filter: drop-shadow(0 7px 8px rgba(0, 0, 0, 0.32));
+}
+
+.cartaMesa[hidden] {
+  display: none;
+}
+
+.cartaMesa .carta {
+  --l: 48px;
+  --l: clamp(42px, 6cqw, 82px);
+}
+
+/* orientação: as cartas de cima ficam viradas para o jogador de cima,
+   como numa mesa vista de cima */
+.cartaMesa[data-lugar="1"],
+.cartaMesa[data-lugar="2"] {
+  --rot: 180deg;
+}
+
+.mesa--cartas-direitas .cartaMesa {
+  --rot: 0deg;
+}
+
+.cartaMesa--nova {
+  animation: mesa-carta-entra 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+@keyframes mesa-carta-entra {
+  from {
+    transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(0.55);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(1);
+    opacity: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. Faixa "A TUA VEZ"
+   -------------------------------------------------------------------------- */
+
+.mesa__faixa {
+  position: absolute;
+  left: 50%;
+  top: 1.2%;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1em;
+  padding: 0.4em 1.3em 0.45em;
+  border: 3px solid var(--mesa-tinta);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #ffe08a 0%, var(--mesa-dourado) 46%, #cfa033 100%);
+  box-shadow:
+    0 5px 0 var(--mesa-tinta),
+    0 12px 22px rgba(0, 0, 0, 0.35);
+  color: var(--mesa-tinta);
+  text-align: center;
+  transform: translateX(-50%) rotate(-1.6deg);
+  animation: mesa-faixa-pulsa 1.5s ease-in-out infinite;
+}
+
+.mesa__faixa[hidden] {
+  display: none;
+}
+
+.mesa__faixa-titulo {
+  font-size: 12px;
+  font-size: clamp(10px, 1.35cqw, 19px);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 0 rgba(255, 253, 245, 0.6);
+}
+
+.mesa__faixa-sub {
+  font-size: 9px;
+  font-size: clamp(8px, 0.92cqw, 13px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  opacity: 0.78;
+}
+
+@keyframes mesa-faixa-pulsa {
+  0%, 100% {
+    transform: translateX(-50%) rotate(-1.6deg) scale(1);
+    box-shadow: 0 5px 0 var(--mesa-tinta), 0 12px 22px rgba(0, 0, 0, 0.35), 0 0 0 0 rgba(230, 193, 90, 0.65);
+  }
+  50% {
+    transform: translateX(-50%) rotate(-1.6deg) scale(1.05);
+    box-shadow: 0 5px 0 var(--mesa-tinta), 0 12px 22px rgba(0, 0, 0, 0.35), 0 0 22px 8px rgba(230, 193, 90, 0.75);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. A tua mão (leque no canto inferior esquerdo)
+   -------------------------------------------------------------------------- */
+
+.maoZona {
+  position: absolute;
+  left: 2.2%;
+  bottom: 3%;
+  z-index: 10;            /* acima do botão Sair (z9): as cartas são clicáveis */
+  transform-origin: left bottom;
+  max-width: 82%;         /* não passar por baixo do botão Sair */
+}
+
+.mao__etiqueta {
+  position: absolute;
+  left: 10px;
+  bottom: calc(100% + 4px);
+  padding: 0.18em 0.6em;
+  border: 2px solid rgba(34, 27, 20, 0.8);
+  border-radius: 999px;
+  background: rgba(255, 250, 240, 0.88);
+  color: var(--mesa-tinta);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.mao {
+  display: flex;
+  align-items: flex-end;
+  padding: 0 10px 4px 10px;
+}
+
+.mao[hidden] {
+  display: none;
+}
+
+.mao__carta {
+  position: relative;
+  width: 56px;
+  height: 82px;
+  flex: 0 0 auto;
+  margin-left: -12px;           /* sobreposição pedida */
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform: rotate(var(--r, 0deg)) translateY(var(--y, 0px));
+  transform-origin: 50% 140%;
+  transition: transform 0.18s cubic-bezier(0.2, 0.85, 0.3, 1.35), filter 0.18s ease;
+}
+
+.mao__carta:first-child {
+  margin-left: 0;
+}
+
+.mao__carta .carta {
+  --l: 56px;
+  width: 100%;
+  height: 100%;
+  transition: box-shadow 0.18s ease, transform 0.18s cubic-bezier(0.2, 0.85, 0.3, 1.35);
+}
+
+/* O botão NÃO se move: só a carta de dentro sobe. Assim a área de clique fica
+   parada e o hover não entra em ciclo (acontecia junto ao fundo do ecrã). */
+.mao__carta:hover,
+.mao__carta:focus-visible {
+  z-index: 60 !important;
+  outline: none;
+}
+
+.mao__carta:hover .carta,
+.mao__carta:focus-visible .carta {
+  transform: translateY(-18px) scale(1.18);
+}
+
+.mao__carta:focus-visible .carta,
+.mao__carta:hover .carta {
+  box-shadow:
+    0 3px 0 var(--mesa-sombra),
+    0 16px 26px rgba(0, 0, 0, 0.45),
+    0 0 0 3px var(--mesa-dourado),
+    inset 0 0 0 2px rgba(230, 193, 90, 0.55);
+}
+
+.mao__carta[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+.mao__carta[aria-disabled="true"] .carta {
+  filter: grayscale(0.7) brightness(0.85);
+  opacity: 0.72;
+}
+
+.mao__carta[aria-disabled="true"]:hover {
+  transform: rotate(var(--r, 0deg)) translateY(0);
+}
+
+.mao__carta[aria-disabled="true"]:hover .carta {
+  box-shadow:
+    0 3px 0 var(--mesa-sombra),
+    0 7px 12px rgba(0, 0, 0, 0.28),
+    inset 0 0 0 2px rgba(230, 193, 90, 0.55);
+}
+
+.mao__carta--recusada {
+  animation: mesa-recusa 0.32s ease;
+}
+
+@keyframes mesa-recusa {
+  0%, 100% { transform: rotate(var(--r, 0deg)) translateX(0); }
+  25%      { transform: rotate(var(--r, 0deg)) translateX(-4px); }
+  75%      { transform: rotate(var(--r, 0deg)) translateX(4px); }
+}
+
+.mao__carta--jogada .carta {
+  animation: mesa-jogada 0.28s ease-out forwards;
+}
+
+@keyframes mesa-jogada {
+  to { transform: translate(-40%, -30%) rotate(-8deg) scale(0.9); opacity: 0.4; }
+}
+
+.mao__vazia {
+  display: inline-block;
+  padding: 0.35em 0.8em;
+  border: 3px dashed rgba(34, 27, 20, 0.55);
+  border-radius: 10px;
+  background: rgba(255, 250, 240, 0.82);
+  color: var(--mesa-tinta);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.mao__vazia[hidden] {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   8. Botão fechar + região de anúncios
+   -------------------------------------------------------------------------- */
+
+.mesa__fechar {
+  position: absolute;
+  right: 1.4%;
+  bottom: 2%;
+  z-index: 9;
+  display: grid;
+  place-items: center;
+  width: auto;
+  height: auto;
+  min-width: clamp(74px, 12cqw, 128px);
+  padding: 0.42em 1.05em;
+  border: 3px solid var(--mesa-tinta);
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--mesa-creme), #f0dcae);
+  color: var(--mesa-tinta);
+  font-family: inherit;
+  font-size: clamp(15px, 2.6cqw, 24px);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  cursor: pointer;
+  box-shadow:
+    0 4px 0 var(--mesa-sombra),
+    0 8px 16px rgba(0, 0, 0, 0.28);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.mesa__fechar:hover {
+  background: linear-gradient(180deg, #fff, var(--mesa-dourado));
+  transform: translateY(-2px) scale(1.06);
+}
+
+.mesa__fechar:focus-visible {
+  outline: 3px solid var(--mesa-dourado);
+  outline-offset: 2px;
+}
+
+.mesa__vivo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  border: 0;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   9. Ecrãs pequenos e preferências de movimento
+   -------------------------------------------------------------------------- */
+
+@container mesa (max-width: 700px) {
+  .mesa {
+    border-width: 3px;
+    border-radius: 14px;
+  }
+
+  .lugar__placa {
+    max-width: 13em;
+  }
+}
+
+@container mesa (max-width: 620px) {
+  .maoZona {
+    left: 1%;
+    bottom: 0.8%;
+    transform: scale(0.86);
+  }
+
+  .mao {
+    padding-left: 22px;
+    padding-bottom: 14px;
+  }
+
+  .mao__etiqueta {
+    left: 22px;
+    font-size: 8px;
+  }
+}
+
+@container mesa (max-width: 470px) {
+  .maoZona {
+    transform: none;
+    max-width: 74%;
+  }
+
+  /* em ecrãs estreitos a mão passa a duas filas, para não ficar por baixo
+     do botão Sair (que está no canto inferior direito) */
+  .mao {
+    flex-wrap: wrap;
+    align-content: flex-end;
+    row-gap: 2px;
+    max-width: 100%;
+    padding-left: 12px;
+    padding-bottom: 6px;
+  }
+
+  .mao__carta {
+    width: 44px;
+    height: 64px;
+    margin-left: -8px;
+  }
+
+  .mao__etiqueta {
+    left: 12px;
+  }
+
+  .lugar__placa {
+    max-width: 11em;
+    margin-top: 5px;
+  }
+
+  .trunfo__legenda {
+    letter-spacing: 0.08em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mesa,
+  .mesa *,
+  .mesa *::before,
+  .mesa *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@container mesa (max-width: 620px) {
+  .mesa__faixa {
+    top: 0.6%;
+    padding: 0.3em 0.9em 0.34em;
+  }
+
+  .mesa__faixa-sub {
+    display: none;
+  }
+}
+
+@container mesa (max-width: 520px) {
+  .mesa__faixa {
+    top: 0.4%;
+    padding: 0.26em 0.8em 0.3em;
+  }
+
+  .mesa__faixa-titulo {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+
+  /* o centro da mesa fica muito apertado: trunfo compacto, com a legenda
+     por cima do verso para não empurrar as cartas */
+  .trunfo {
+    top: 44%;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+
+  .trunfo__verso {
+    --l: 42px;
+  }
+
+  .trunfo__legenda {
+    position: absolute;
+    left: 50%;
+    bottom: 5px;
+    padding: 0.1em 0.45em;
+    border-width: 0;
+    font-size: 8px;
+    letter-spacing: 0.06em;
+    transform: translateX(-50%);
+  }
+
+  .trunfo__naipe-nome {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. Alto contraste do sistema
+   -------------------------------------------------------------------------- */
+
+@media (forced-colors: active) {
+  .lugar__placa,
+  .equipa,
+  .carta,
+  .mesa__faixa {
+    border: 2px solid CanvasText;
+  }
+}
+
+/* ---------------- dica de jogada recusada ---------------- */
+.mesa__dica{
+  position:absolute; left:50%; bottom:26%; transform:translateX(-50%);
+  z-index:12; pointer-events:none;
+  background:rgba(18,14,9,.94); color:#fff;
+  border:2px solid var(--mesa-dourado, #e6c15a); border-radius:999px;
+  padding:0.35em 0.9em; font-size:clamp(10px, 1.5cqw, 15px); font-weight:800;
+  white-space:nowrap; box-shadow:0 6px 16px rgba(0,0,0,.5);
+}
+.mesa__dica[hidden]{display:none}

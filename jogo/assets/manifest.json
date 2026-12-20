@@ -1,0 +1,322 @@
+{
+  "fundo": {
+    "w": 1400,
+    "h": 1740,
+    "bytes": 614731
+  },
+  "mesa": {
+    "w": 1400,
+    "h": 1050,
+    "bytes": 207599
+  },
+  "empregado": {
+    "linhas": 7,
+    "frames": 6,
+    "altura": 240,
+    "pastas": [
+      {
+        "minis": 0,
+        "tira": "empregado/capa_0mini.png",
+        "tira_w": 974,
+        "tira_h": 240,
+        "frame_w": 161,
+        "frames": [
+          {
+            "ficheiro": "empregado/minis_0/1.png",
+            "w": 161,
+            "h": 240
+          },
+          {
+            "ficheiro": "empregado/minis_0/2.png",
+            "w": 160,
+            "h": 240
+          },
+          {
+            "ficheiro": "empregado/minis_0/3.png",
+            "w": 161,
+            "h": 240
+          },
+          {
+            "ficheiro": "empregado/minis_0/4.png",
+            "w": 163,
+            "h": 240
+          },
+          {
+            "ficheiro": "empregado/minis_0/5.png",
+            "w": 164,
+            "h": 240
+          },
+          {
+            "ficheiro": "empregado/minis_0/6.png",
+            "w": 165,
+            "h": 240
+          }
+        ]
+      },
+      {
+        "minis": 1,
+        "tira": "empregado/capa_1mini.png",
+        "tira_w": 982,
+        "tira_h": 240,
+        "frame_w": 164,
+        "frames": [
+          {
+            "ficheiro": "empregado/minis_1/1.png",
+            "w": 164,
+            "h": 240
+          },
+          {
+            "ficheiro": "empregado/minis_1/2.png",
+            "w": 164,
+            "h": 240
+          },
+          {
+            "ficheiro": "empregado/minis_1/3.png",
+            "w": 166,
+            "h": 240
+          },
+          {
+            "ficheiro": "empregado/minis_1/4.png",
+            "w": 162,
+            "h": 240
+          },
+          {
+            "ficheiro": "empregado/minis_1/5.png",
+            "w": 164,
+            "h": 240
+          },
+          {
+            "ficheiro": "empregado/minis_1/6.png",
+            "w": 162,
+            "h": 240
+          }
+        ]
+      },
+      {
+        "minis": 2,
+        "tira": "empregado/capa_2mini.png",
+        "tira_w": 978,
+        "tira_h": 240,
+        "frame_w": 166,
+        "frames": [
+          {
+            "ficheiro": "empregado/minis_2/1.png",
+            "w": 166,
+            "h": 240
+          },
+          {
+            "ficheiro": "empregado/minis_2/2.png",
+            "w": 163,
+            "h": 240
+          },
+          {
+            "ficheiro": "empregado/minis_2/3.png",
+            "w": 165,
+            "h": 240
+          },
+          {
+            "ficheiro": "empregado/minis_2/4.png",
+            "w": 162,
+            "h": 240
+          },
+          {
+            "ficheiro": "empregado/minis_2/5.png",
+            "w": 164,
+            "h": 240
+          },
+          {
+            "ficheiro": "empregado/minis_2/6.png",
+            "w": 158,
+            "h": 240
+          }
+        ]
+      },
+      {
+        "minis": 3,
+        "tira": "empregado/capa_3mini.png",
+        "tira_w": 984,
+        "tira_h": 240,
+        "frame_w": 164,
+        "frames": [
+          {
+            "ficheiro": "empregado/minis_3/1.png",
+            "w": 164,
+            "h": 240
+          },
+          {
+            "ficheiro": "empregado/minis_3/2.png",
+            "w": 164,
+            "h": 240
+          },
+          {
+            "ficheiro": "empregado/minis_3/3.png",
+            "w": 166,
+            "h": 240
+          },
+          {
+            "ficheiro": "empregado/minis_3/4.png",
+            "w": 164,
+            "h": 240
+          },
+          {
+            "ficheiro": "empregado/minis_3/5.png",
+            "w": 164,
+            "h": 240
+          },
+          {
+            "ficheiro": "empregado/minis_3/6.png",
+            "w": 162,
+            "h": 240
+          }
+        ]
+      },
+      {
+        "minis": 4,
+        "tira": "empregado/capa_4mini.png",
+        "tira_w": 999,
+        "tira_h": 240,
+        "frame_w": 166,
+        "frames": [
+          {
+            "ficheiro": "empregado/minis_4/1.png",
+            "w": 166,
+            "h": 240
+          },
+          {
+            "ficheiro": "empregado/minis_4/2.png",
+            "w": 166,
+            "h": 240
+          },
+          {
+            "ficheiro": "empregado/minis_4/3.png",
+            "w": 168,
+            "h": 240
+          },
+          {
+            "ficheiro": "empregado/minis_4/4.png",
+            "w": 166,
+            "h": 240
+          },
+          {
+            "ficheiro": "empregado/minis_4/5.png",
+            "w": 168,
+            "h": 240
+          },
+          {
+            "ficheiro": "empregado/minis_4/6.png",
+            "w": 165,
+            "h": 240
+          }
+        ]
+      },
+      {
+        "minis": 5,
+        "tira": "empregado/capa_5mini.png",
+        "tira_w": 978,
+        "tira_h": 240,
+        "frame_w": 163,
+        "frames": [
+          {
+            "ficheiro": "empregado/minis_5/1.png",
+            "w": 163,
+            "h": 240
+          },
+          {
+            "ficheiro": "empregado/minis_5/2.png",
+            "w": 163,
+            "h": 240
+          },
+          {
+            "ficheiro": "empregado/minis_5/3.png",
+            "w": 164,
+            "h": 240
+          },
+          {
+            "ficheiro": "empregado/minis_5/4.png",
+            "w": 163,
+            "h": 240
+          },
+          {
+            "ficheiro": "empregado/minis_5/5.png",
+            "w": 164,
+            "h": 240
+          },
+          {
+            "ficheiro": "empregado/minis_5/6.png",
+            "w": 161,
+            "h": 240
+          }
+        ]
+      },
+      {
+        "minis": 6,
+        "tira": "empregado/capa_6mini.png",
+        "tira_w": 1080,
+        "tira_h": 240,
+        "frame_w": 182,
+        "frames": [
+          {
+            "ficheiro": "empregado/minis_6/1.png",
+            "w": 182,
+            "h": 240
+          },
+          {
+            "ficheiro": "empregado/minis_6/2.png",
+            "w": 179,
+            "h": 240
+          },
+          {
+            "ficheiro": "empregado/minis_6/3.png",
+            "w": 181,
+            "h": 240
+          },
+          {
+            "ficheiro": "empregado/minis_6/4.png",
+            "w": 179,
+            "h": 240
+          },
+          {
+            "ficheiro": "empregado/minis_6/5.png",
+            "w": 181,
+            "h": 240
+          },
+          {
+            "ficheiro": "empregado/minis_6/6.png",
+            "w": 178,
+            "h": 240
+          }
+        ]
+      }
+    ]
+  },
+  "minis": [
+    {
+      "estado": 1,
+      "ficheiro": "minis/mini_1.png",
+      "w": 54,
+      "h": 130,
+      "bytes": 15369
+    },
+    {
+      "estado": 2,
+      "ficheiro": "minis/mini_2.png",
+      "w": 88,
+      "h": 130,
+      "bytes": 12025
+    },
+    {
+      "estado": 3,
+      "ficheiro": "minis/mini_3.png",
+      "w": 39,
+      "h": 130,
+      "bytes": 11132
+    },
+    {
+      "estado": 4,
+      "ficheiro": "minis/mini_4.png",
+      "w": 43,
+      "h": 130,
+      "bytes": 12175
+    }
+  ]
+}
