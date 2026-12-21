@@ -397,7 +397,7 @@
   padding: 0.1em 0.45em;
   border: 2px solid rgba(255, 250, 240, 0.45);
   border-radius: 999px;
-  font-size: 0.62em;
+  font-size: max(8px, 0.62em);   /* nunca abaixo de 8px (era 5,6px) */
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -728,7 +728,7 @@
 .mesa__fechar {
   position: absolute;
   right: 1.4%;
-  bottom: 2%;
+  bottom: 4.5%;
   z-index: 9;
   display: grid;
   place-items: center;
@@ -793,9 +793,10 @@
 @container mesa (max-width: 620px) {
   .maoZona {
     left: 1%;
-    bottom: 0.8%;
+    bottom: 4.5%;          /* as cartas exteriores do leque saíam da mesa */
     transform: scale(0.86);
   }
+  .mesa__fechar { bottom: 27%; }   /* acima da mão: a última carta chegava ao botão */
 
   .mao {
     padding-left: 22px;
@@ -811,7 +812,7 @@
 @container mesa (max-width: 470px) {
   .maoZona {
     transform: none;
-    max-width: 74%;
+    max-width: 70%;
   }
 
   /* telemóvel: uma só fila de cartas pequenas — a mão tem de deixar ver a mesa */

@@ -363,7 +363,7 @@ img{-webkit-user-drag:none; user-select:none}
 }
 .btn-ultima.ativa{background:linear-gradient(180deg,var(--dourado),#c8a13c)}
 .ultima-jogada{
-  position:absolute; left:1.5%; top:42%; z-index:11;
+  position:absolute; left:1.5%; top:47%; z-index:11;
   max-width:34%; box-sizing:border-box;
   display:flex; flex-direction:column; gap:4px;
   background:rgba(18,14,9,.94); color:#fff;
