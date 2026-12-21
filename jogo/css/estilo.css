@@ -372,6 +372,7 @@ img{-webkit-user-drag:none; user-select:none}
   box-shadow:0 10px 24px rgba(0,0,0,.55);
   font-size:clamp(9px, 2.1cqh, 14px);
 }
+.ultima-jogada[hidden]{display:none}
 .ultima-linha{display:flex; align-items:center; gap:8px; padding:1px 4px; border-radius:6px}
 .ultima-linha.ganhou{background:rgba(230,193,90,.22); outline:1px solid rgba(230,193,90,.6)}
 .ultima-quem{flex:1; opacity:.9; white-space:nowrap}
