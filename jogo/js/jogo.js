@@ -33,6 +33,12 @@ if (PONTOS.entrada_topo && PONTOS.entrada_baixo) {
   CONFIG.entradas = [{ ...PONTOS.entrada_topo }, { ...PONTOS.entrada_baixo }];
 }
 const hud = criarHud(raiz, CONFIG.pontos, CONFIG.mini);
+// o HUD vive DENTRO do palco: assim escala com o cenário (cqh) e não com o ecrã
+const palcoEl = document.querySelector(".palco");
+if (palcoEl && hud.elemento) {
+  palcoEl.appendChild(hud.elemento);
+  hud.elemento.style.zIndex = "22";
+}
 const avisoCafe = criarAvisoCafe(raiz);
 const vito = criarEmpregado(cena, CONFIG.empregado, CONFIG.mini, agora, colisao);
 if (PONTOS.inicio) { vito.x = PONTOS.inicio.x; vito.y = PONTOS.inicio.y; }

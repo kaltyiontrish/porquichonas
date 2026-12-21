@@ -14,7 +14,10 @@
 *,*::before,*::after{box-sizing:border-box}
 html,body{height:100%}
 body{
-  margin:0; background:#0b0a09; color:var(--creme);
+  margin:0;
+  /* as barras do letterbox mostram o próprio café desfocado (não são buracos negros) */
+  background:#0d0b0a;
+  color:var(--creme);
   font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
   overflow:hidden; -webkit-tap-highlight-color:transparent;
   touch-action:manipulation;
@@ -24,6 +27,10 @@ body{
   position:fixed; inset:0;
   display:flex; align-items:center; justify-content:center;
 }
+/* retrato: o cenário fica centrado no espaço acima do HUD */
+@media (orientation: portrait) {
+  #jogo{ padding-bottom: 52px; }
+}
 
 /* ---------------- palco ---------------- */
 .palco{
@@ -32,6 +39,8 @@ body{
      cabe pela largura ou pela altura, o que for mais limitativo */
   width:min(100vw, calc(100dvh * 1400 / 1740));
   height:min(100dvh, calc(100vw * 1740 / 1400));
+  container-type:size;         /* a UI escala com o palco, não com o ecrã */
+  container-name:palco;
   overflow:hidden;
   background:#1a1512;
   box-shadow:0 0 60px rgba(0,0,0,.8);
@@ -139,7 +148,7 @@ img{-webkit-user-drag:none; user-select:none}
 /* ---------------- avisos flutuantes ---------------- */
 .aviso{
   position:absolute; transform:translate(-50%,-100%);
-  font-weight:800; font-size:clamp(11px,1.6vh,16px);
+  font-weight:800; font-size:clamp(9px, 1.9cqh, 14px);
   padding:3px 9px; border-radius:999px;
   background:rgba(0,0,0,.72); color:#fff; white-space:nowrap;
   animation:subir 1.4s ease-out forwards; z-index:12; pointer-events:none;
@@ -157,20 +166,20 @@ img{-webkit-user-drag:none; user-select:none}
 /* ---------------- HUD ---------------- */
 .hud{
   position:absolute; left:0; right:0; bottom:0; top:auto; z-index:20;
-  display:flex; flex-wrap:wrap; align-items:center; gap:6px;
-  padding:6px 8px max(6px, env(safe-area-inset-bottom));
+  display:flex; flex-wrap:wrap; align-items:center; gap:4px;
+  padding:4px 6px max(4px, env(safe-area-inset-bottom));
   background:linear-gradient(0deg, rgba(8,7,6,.9), rgba(8,7,6,0));
   justify-content:center;      /* centrado no meio, como pedido */
-  font-size:clamp(11px,1.7vh,15px);
+  font-size:clamp(11px, 2.1cqh, 14px);
   pointer-events:none;
 }
 .hud-logo{
-  height:clamp(20px, 3.6vh, 34px); width:auto;
+  height:clamp(12px, 3cqh, 26px); width:auto;
   filter:drop-shadow(0 2px 4px rgba(0,0,0,.65));
   pointer-events:none; user-select:none;
 }
 .hud > *{pointer-events:auto}
-.hud-bloco{
+.hud-bloco{ white-space:nowrap;
   display:flex; align-items:center; gap:6px;
   background:rgba(0,0,0,.45); border-radius:999px;
   padding:5px 11px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);
@@ -185,10 +194,10 @@ img{-webkit-user-drag:none; user-select:none}
 .desastre.usado{opacity:1; filter:none}
 
 .hud-maos{gap:3px}
-.maos{display:flex; align-items:flex-end; gap:1px; min-height:26px}
+.maos{display:flex; align-items:flex-end; gap:2px; min-height:clamp(18px, 4.6cqh, 32px)}
 .maos .mini{position:relative; display:flex; flex-direction:column; align-items:center; gap:2px}
-.maos .mini img{height:64px; width:auto; display:block}
-.maos .mini .calor{display:block; width:22px; height:4px; border-radius:3px; background:rgba(255,255,255,.22); overflow:hidden}
+.maos .mini img{height:clamp(18px, 5.2cqh, 36px); width:auto; display:block}
+.maos .mini .calor{display:block; width:clamp(12px, 3cqh, 22px); height:3px; border-radius:3px; background:rgba(255,255,255,.22); overflow:hidden}
 .maos .mini .calor i{display:block; height:100%; background:#63d17c; transition:width .2s linear, background .3s}
 .maos .mini.estado-2 .calor i{background:#c9d94f}
 .maos .mini.estado-3 .calor i{background:#f0a637}
@@ -234,7 +243,7 @@ img{-webkit-user-drag:none; user-select:none}
 .mesa-topo{
   position:absolute; top:10px; right:10px; z-index:3;
   background:rgba(0,0,0,.65); border-radius:999px; padding:8px 14px;
-  font-weight:700; font-size:clamp(11px,1.7vh,14px);
+  font-weight:700; font-size:clamp(9px, 2.1cqh, 14px);
 }
 .mesa-centro{
   position:relative; z-index:2;
@@ -251,7 +260,7 @@ img{-webkit-user-drag:none; user-select:none}
   border-radius:8px; border:1px solid rgba(0,0,0,.25);
   display:flex; flex-direction:column; align-items:center; justify-content:center;
   font-weight:800; box-shadow:0 4px 10px rgba(0,0,0,.45);
-  font-size:clamp(11px,1.9vh,16px); line-height:1;
+  font-size:clamp(9px, 2cqh, 14px); line-height:1;
 }
 .mesa-carta b{font-size:1.35em}
 .mesa-carta.vermelho,.mesa-carta.red-1{color:var(--vermelho)}
@@ -291,13 +300,13 @@ img{-webkit-user-drag:none; user-select:none}
   display:block;
   background:linear-gradient(180deg,#d93a2f,#a01e15);
   color:#fff; font-weight:900;
-  font-size:clamp(11px, 1.8vh, 15px); letter-spacing:.06em; text-transform:uppercase;
+  font-size:clamp(9px, 2.2cqh, 15px); letter-spacing:.06em; text-transform:uppercase;
   padding:5px 13px; border-radius:999px; border:2px solid #fff3e8;
   box-shadow:0 3px 0 #7d1414;
   white-space:nowrap;
 }
 .marca-arca__seta{
-  display:block; color:#ff5a4d; font-size:clamp(16px, 2.6vh, 24px);
+  display:block; color:#ff5a4d; font-size:clamp(9px, 2.2cqh, 18px);
   line-height:.9; margin-top:-2px; text-shadow:0 2px 0 #7d1414;
 }
 @keyframes marca-salta{
@@ -347,7 +356,7 @@ img{-webkit-user-drag:none; user-select:none}
   max-width:44%;
   border:3px solid #241a06; border-radius:999px;
   padding:6px 14px;
-  font-size:clamp(11px,1.7vh,15px); font-weight:800; color:#241a06;
+  font-size:clamp(9px, 1.9cqh, 13px); font-weight:800; color:#241a06;
   background:linear-gradient(180deg,#fffdf6,#e8dcbe);
   box-shadow:0 3px 0 var(--dourado);
   cursor:pointer; white-space:nowrap;
@@ -361,7 +370,7 @@ img{-webkit-user-drag:none; user-select:none}
   border:3px solid var(--dourado); border-radius:12px;
   padding:9px 11px; min-width:150px;
   box-shadow:0 10px 24px rgba(0,0,0,.55);
-  font-size:clamp(11px,1.7vh,14px);
+  font-size:clamp(9px, 2.1cqh, 14px);
 }
 .ultima-linha{display:flex; align-items:center; gap:8px; padding:1px 4px; border-radius:6px}
 .ultima-linha.ganhou{background:rgba(230,193,90,.22); outline:1px solid rgba(230,193,90,.6)}
@@ -386,7 +395,7 @@ img{-webkit-user-drag:none; user-select:none}
   pointer-events:auto;
   border:3px solid #241a06; border-radius:999px;
   padding:7px 16px;
-  font-size:clamp(11px, 1.9vh, 16px); font-weight:800; letter-spacing:.02em;
+  font-size:clamp(9px, 2.4cqh, 16px); font-weight:800; letter-spacing:.02em;
   color:#241a06; cursor:pointer; white-space:nowrap;
   background:linear-gradient(180deg,#ffe9a8,var(--dourado));
   box-shadow:0 4px 0 #8a6b18, 0 8px 16px rgba(0,0,0,.5);
@@ -403,7 +412,7 @@ img{-webkit-user-drag:none; user-select:none}
   position:fixed; left:50%; transform:translateX(-50%);
   top:max(10px, env(safe-area-inset-top)); z-index:60;
   background:linear-gradient(180deg,#e8503a,#a82b1d);
-  color:#fff; font-weight:800; font-size:clamp(11px,1.7vh,15px);
+  color:#fff; font-weight:800; font-size:clamp(9px, 2.1cqh, 15px);
   padding:8px 16px; border-radius:999px;
   box-shadow:0 6px 18px rgba(0,0,0,.55), inset 0 0 0 2px rgba(255,255,255,.25);
   animation:alerta-pulsa 1.1s ease-in-out infinite;
@@ -431,8 +440,8 @@ img{-webkit-user-drag:none; user-select:none}
   left:auto; right:8px; top:max(8px, env(safe-area-inset-top));
   transform:none;
   bottom:auto;
-  font-size:clamp(11px,1.5vh,14px);
-  padding:4px 9px;
+  font-size:clamp(8px, 1.9cqh, 14px);
+  padding:3px 7px;
   border-radius:999px;
 }
 
@@ -449,3 +458,40 @@ img{-webkit-user-drag:none; user-select:none}
 .anel-paciencia--cliente .anel-paciencia__fundo{stroke:rgba(0,0,0,.45)}
 /* entregue a mini: o anel de paciência desaparece */
 .cliente.sem-anel .anel-paciencia--cliente{display:none}
+
+
+/* ---------- HUD em telemóvel: uma linha, sem rótulos ---------- */
+@container palco (max-width: 520px) {
+  .hud { gap: 2px; }
+  .hud .rotulo { display: none; }
+  .hud-bloco { padding: 2px 5px; gap: 2px; }
+  .hud-desastres { display: none; }   /* no telemóvel a pontuação já avisa */
+  .hud-btn { padding: 4px 8px; }
+  .hud-sueca { gap: 2px; }
+}
+
+
+/* ---------- fundo do letterbox ---------- */
+body::before{
+  content:"";
+  position:fixed; inset:-40px;
+  background:url("../assets/fundo.jpg") center / cover no-repeat;
+  filter:blur(26px) brightness(.55) saturate(1.05);
+  z-index:0;
+  pointer-events:none;
+}
+#jogo{ position:relative; z-index:1; }
+
+
+/* em telemóvel (retrato) o HUD fica no fundo REAL do ecrã, ao alcance do polegar */
+@media (orientation: portrait) {
+  .hud {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    background: linear-gradient(0deg, rgba(8,7,6,.96) 40%, rgba(8,7,6,.55) 78%, rgba(8,7,6,0));
+    padding-bottom: max(6px, env(safe-area-inset-bottom));
+  }
+}
