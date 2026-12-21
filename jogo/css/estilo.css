@@ -105,11 +105,11 @@ img{-webkit-user-drag:none; user-select:none}
 }
 .cliente .barra-paciencia span{display:block; height:100%; width:100%; background:#5fd97a; transition:width .15s linear, background .2s}
 .cliente .balao{
-  position:absolute; left:50%; top:-34%; transform:translateX(-50%); z-index:7;
-  background:#fff; border-radius:50%; padding:6px 7px;
+  position:absolute; left:50%; top:-42%; transform:translateX(-50%); z-index:7;
+  background:#fff; border-radius:50%; padding:clamp(2px,0.7cqh,5px);
   box-shadow:0 3px 10px rgba(0,0,0,.45);
 }
-.cliente .balao img{width:60px; height:60px; object-fit:contain; display:block; animation:pulso-mini 1.4s ease-in-out infinite}
+.cliente .balao img{width:clamp(15px, 4.6cqh, 34px); height:clamp(15px, 4.6cqh, 34px); object-fit:contain; display:block; animation:pulso-mini 1.4s ease-in-out infinite}
 @keyframes pulso-mini{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
 .cliente .balao::after{
   content:""; position:absolute; left:50%; bottom:-5px; transform:translateX(-50%);
@@ -447,8 +447,8 @@ img{-webkit-user-drag:none; user-select:none}
 
 /* anel de paciência dos clientes (substitui a barra linear) */
 .anel-paciencia--cliente{
-  position:absolute; left:50%; top:calc(-34% - 8px);
-  width:90px; height:90px;               /* à volta do balão branco, não dentro */
+  position:absolute; left:50%; top:calc(-42% - 3px);
+  width:clamp(26px, 8cqh, 48px); height:clamp(26px, 8cqh, 48px);   /* à volta do balão, proporcional */
   aspect-ratio:auto; z-index:5;
   transform:translateX(-50%) rotate(-90deg);
   pointer-events:none;
