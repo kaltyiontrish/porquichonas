@@ -814,21 +814,23 @@
     max-width: 74%;
   }
 
-  /* em ecrãs estreitos a mão passa a duas filas, para não ficar por baixo
-     do botão Sair (que está no canto inferior direito) */
+  /* telemóvel: uma só fila de cartas pequenas — a mão tem de deixar ver a mesa */
   .mao {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-content: flex-end;
-    row-gap: 2px;
     max-width: 100%;
-    padding-left: 12px;
-    padding-bottom: 6px;
+    padding-left: 8px;
+    padding-bottom: 4px;
   }
 
   .mao__carta {
-    width: 44px;
-    height: 64px;
-    margin-left: -8px;
+    width: 38px;
+    height: 56px;
+    margin-left: -14px;      /* sobrepõe-se o suficiente para 10 caberem numa linha */
+  }
+
+  .mao__carta:first-child {
+    margin-left: 0;
   }
 
   .mao__etiqueta {

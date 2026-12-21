@@ -363,12 +363,12 @@ img{-webkit-user-drag:none; user-select:none}
 }
 .btn-ultima.ativa{background:linear-gradient(180deg,var(--dourado),#c8a13c)}
 .ultima-jogada{
-  position:absolute; left:2%; top:44%; z-index:11;
-  max-width:46%; box-sizing:border-box;
+  position:absolute; left:1.5%; top:42%; z-index:11;
+  max-width:34%; box-sizing:border-box;
   display:flex; flex-direction:column; gap:4px;
   background:rgba(18,14,9,.94); color:#fff;
   border:3px solid var(--dourado); border-radius:12px;
-  padding:9px 11px; min-width:150px;
+  padding:6px 8px; min-width:96px;
   box-shadow:0 10px 24px rgba(0,0,0,.55);
   font-size:clamp(9px, 2.1cqh, 14px);
 }
@@ -480,7 +480,7 @@ body::before{
   z-index:0;
   pointer-events:none;
 }
-#jogo{ position:relative; z-index:1; }
+#jogo{ z-index:1; }   /* já é position:fixed — não trocar, senão o painel não cobre o ecrã */
 
 
 /* em telemóvel (retrato) o HUD fica no fundo REAL do ecrã, ao alcance do polegar */
