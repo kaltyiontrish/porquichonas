@@ -260,7 +260,8 @@
       transition: transform .18s ease, background .18s ease;
     }
     .game-art:hover .game-play { transform: translate(-50%, -50%) scale(1.08); background: #fff; }
-    .game-info { padding: clamp(4px, 1vw, 10px) clamp(6px, 2vw, 18px) clamp(10px, 2vw, 18px); }
+    .game-info { padding: clamp(4px, 1vw, 10px) clamp(6px, 2vw, 18px) clamp(10px, 2vw, 18px);
+      display: flex; flex-direction: column; justify-content: center; }
     .game-cta { margin: 18px 0 10px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .game-cta .btn { flex: 0 0 auto; }
     .game-note { margin: 0; color: #9a6076; font-size: .9rem; font-weight: 600; }
@@ -301,21 +302,17 @@
 
     <section class="game-section" id="jogo" aria-labelledby="game-title">
       <div class="game-card">
-        <a class="game-art" href="jogo/" aria-label="Jogar o Porquichonas Bar">
+        <a class="game-art" href="jogo/" aria-label="Jogar Central Park Simulator">
           <img src="assets/jogo.jpg" alt="Interior do café do Porquichonas, com clientes à espera de minis" width="1400" height="788" loading="lazy" />
           <span class="game-play" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
           </span>
         </a>
         <div class="game-info">
-          <h2 class="section-title" id="game-title">Porquichonas Bar</h2>
-          <p class="section-sub">
-            Serve minis a quem entra no café — e joga a Sueca na mesa 9 e 10 ao mesmo tempo.
-          </p>
+          <h2 class="section-title" id="game-title">Central Park Simulator</h2>
           <div class="game-cta">
             <a class="btn" href="jogo/">Jogar</a>
           </div>
-          <p class="game-note">Funciona no telemóvel e no computador. Não é preciso instalar nada.</p>
         </div>
       </div>
     </section>
