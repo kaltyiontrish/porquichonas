@@ -374,7 +374,8 @@ caixaUltima.className = "ultima-jogada";
 // em ecrãs estreitos (telemóvel) começa fechada: aberta tapava as cartas jogadas
 const ecraEstreito = window.matchMedia("(max-width: 560px)").matches;
 caixaUltima.hidden = ecraEstreito;
-if (!ecraEstreito) btnUltima.classList.add("ativa");
+if (ecraEstreito) btnUltima.textContent = "Últimas";   // botão compacto no telemóvel
+else btnUltima.classList.add("ativa");
 /* (o botão e a caixa entram dentro do .mesa depois de ele existir: assim ficam
    sobre o chão da imagem da mesa, nunca fora da imagem de fundo) */
 

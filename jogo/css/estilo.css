@@ -471,6 +471,11 @@ img{-webkit-user-drag:none; user-select:none}
   .hud-sueca { gap: 2px; }
 }
 
+/* botão da última jogada mais pequeno em ecrãs estreitos */
+@container mesa (max-width: 470px) {
+  .btn-ultima { padding: 3px 8px; font-size: clamp(8px, 2cqh, 12px); }
+}
+
 
 /* ---------- fundo do letterbox ---------- */
 body::before{
