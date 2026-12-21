@@ -170,7 +170,7 @@ img{-webkit-user-drag:none; user-select:none}
   padding:4px 6px max(4px, env(safe-area-inset-bottom));
   background:linear-gradient(0deg, rgba(8,7,6,.9), rgba(8,7,6,0));
   justify-content:center;      /* centrado no meio, como pedido */
-  font-size:clamp(11px, 2.1cqh, 14px);
+  font-size:clamp(12px, 2.3cqh, 15px);
   pointer-events:none;
 }
 .hud-logo{
