@@ -371,8 +371,10 @@ btnUltima.className = "btn-ultima";
 btnUltima.textContent = "Última jogada";
 const caixaUltima = document.createElement("div");
 caixaUltima.className = "ultima-jogada";
-caixaUltima.hidden = false;          // visível por omissão (lado esquerdo da mesa)
-btnUltima.classList.add("ativa");
+// em ecrãs estreitos (telemóvel) começa fechada: aberta tapava as cartas jogadas
+const ecraEstreito = window.matchMedia("(max-width: 560px)").matches;
+caixaUltima.hidden = ecraEstreito;
+if (!ecraEstreito) btnUltima.classList.add("ativa");
 /* (o botão e a caixa entram dentro do .mesa depois de ele existir: assim ficam
    sobre o chão da imagem da mesa, nunca fora da imagem de fundo) */
 
