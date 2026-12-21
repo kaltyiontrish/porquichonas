@@ -261,7 +261,8 @@
     }
     .game-art:hover .game-play { transform: translate(-50%, -50%) scale(1.08); background: #fff; }
     .game-info { padding: clamp(4px, 1vw, 10px) clamp(6px, 2vw, 18px) clamp(10px, 2vw, 18px); }
-    .game-cta { margin: 18px 0 10px; }
+    .game-cta { margin: 18px 0 10px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .game-cta .btn { flex: 0 0 auto; }
     .game-note { margin: 0; color: #9a6076; font-size: .9rem; font-weight: 600; }
   </style>
 </head>
@@ -311,9 +312,9 @@
           <p class="section-sub">
             Serve minis a quem entra no café — e joga a Sueca na mesa 9 e 10 ao mesmo tempo.
           </p>
-          <p class="game-cta">
-            <a class="btn" href="jogo/">Jogar agora</a>
-          </p>
+          <div class="game-cta">
+            <a class="btn" href="jogo/">Jogar</a>
+          </div>
           <p class="game-note">Funciona no telemóvel e no computador. Não é preciso instalar nada.</p>
         </div>
       </div>
